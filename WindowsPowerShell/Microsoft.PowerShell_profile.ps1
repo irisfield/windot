@@ -40,9 +40,15 @@ function unzip ($path, $destination) {
     Expand-Archive -Path $path -DestinationPath $destination -Force
 }
 
+# Custom function to make 'ls' look like 'ls -la'
+function ls { Get-ChildItem -Force | Format-Table }
+function cat { Get-Content @args }
+function copy { Copy-Item @args }
+
 # Aliases
 Set-Alias vi nvim
 Set-Alias py python
+Set-Alias -Name grep -Value Select-String -Force
 
 # Git integration
 Import-Module posh-git
