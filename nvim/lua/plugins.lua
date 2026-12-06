@@ -119,11 +119,12 @@ local plugins = {
     "stevearc/conform.nvim",
     opts = {
       formatters_by_ft = {
+        -- lua = { "stylua" },
         markdown = { "prettier" },
+        json = { "prettier" },
       },
-      format_on_save = {
+      format_after_save = {
         lsp_format = "fallback",
-        timeout_ns = 1000,
       },
     },
   },
