@@ -12,11 +12,11 @@ local plugins = {
 
   {
     "elihunter173/dirbuf.nvim",
-    cmd = {  "Dirbuf" }, -- lazy-load on command
+    cmd = { "Dirbuf" }, -- lazy-load on command
     opts = {
       sort_order = "directories_first",
       write_cmd = "DirbufSync -confirm",
-    }
+    },
   },
 
   {
@@ -55,14 +55,14 @@ local plugins = {
             else
               fallback()
             end
-          end, { "i", "s", }),
+          end, { "i", "s" }),
           ["<S-Tab>"] = cmp.mapping(function(fallback)
             if cmp.visible() then
               cmp.select_prev_item()
             else
               fallback()
             end
-          end, { "i", "s", }),
+          end, { "i", "s" }),
         },
         sources = {
           { name = "nvim_lsp" },
@@ -75,7 +75,7 @@ local plugins = {
           format = lspkind.cmp_format({
             mode = "symbol",
             symbol_map = { Codeium = "" },
-          })
+          }),
         },
         confirm_opts = {
           behavior = cmp.ConfirmBehavior.Replace,
@@ -84,7 +84,7 @@ local plugins = {
         experimental = {
           ghost_text = true,
           native_menu = false,
-        }
+        },
       })
     end,
   },
@@ -128,7 +128,6 @@ local plugins = {
       },
     },
   },
-
 }
 
 -- Bootstrap lazy.nvim
