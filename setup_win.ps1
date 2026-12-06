@@ -455,6 +455,7 @@ $WinGetPackageIds = @(
     "GnuWin32.File" # dependency for lf to get mimetype
     "Neovim.Neovim"
     "ShareX.ShareX"
+    "geeksoftwareGmbH.PDF24Creator" # pdf editor and creator
     "jqlang.jq" # dependency for claude status line
     "PDFgear.PDFgear"
     "IDRIX.VeraCrypt"
