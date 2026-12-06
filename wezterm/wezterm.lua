@@ -11,6 +11,9 @@ config.default_prog = { 'powershell.exe', '-NoLogo' }
 config.enable_scroll_bar = true
 config.hide_tab_bar_if_only_one_tab = true
 config.window_close_confirmation = 'NeverPrompt'
+config.skip_close_confirmation_for_processes_named = {
+  'bash', 'sh', 'zsh', 'fish', 'cmd.exe', 'pwsh.exe', 'wslhost.exe'
+}
 
 -- Default window size
 config.initial_cols = 110
