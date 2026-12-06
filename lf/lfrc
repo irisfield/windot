@@ -41,3 +41,4 @@ cmd open ${{
 
 map gg top
 map D delete
+map gr cd ~/linaria
