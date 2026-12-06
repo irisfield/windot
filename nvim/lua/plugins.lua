@@ -97,30 +97,15 @@ local plugins = {
   },
 
   {
-    "iamcco/markdown-preview.nvim",
-    ft = { "markdown" },
-    cmd = {  "MarkdownPreview", "MarkdownToggle" }, -- lazy-load on command
-    build = function()
-      local download_url = "https://api.github.com/repos/iamcco/markdown-preview.nvim/releases"
-      local extract_path = vim.fn.stdpath("data") .. "\\lazy\\markdown-preview.nvim\\app\\bin"
-      local ps_script = [[
-        # Download zip file to download path
-        (Invoke-RestMethod "%s").assets | Where-Object { $_.name -like "*win.zip" } |
-        Select-Object -First 1 | ForEach-Object {
-        Invoke-WebRequest -Uri $_.browser_download_url -OutFile "${env:TEMP}\mdp-win.zip"
-        }
-
-        # Extract zip file to extract path and clean up
-        Expand-Archive -Path "${env:TEMP}\mdp-win.zip" -DestinationPath "%s" -Force
-        Remove-Item -Path "${env:TEMP}\mdp-win.zip" -Force
-      ]]
-      local ps_script = string.format(ps_script, download_url, extract_path)
-
-      print "Installing the markdown-preview.nvim binary..."
-      local pipe = io.popen("powershell -command -", "w")
-      pipe:write(ps_script)
-      pipe:close()
-      print("markdown-preview-win.exe was installed successfully!")
+    "selimacerbas/markdown-preview.nvim",
+    dependencies = { "selimacerbas/live-server.nvim" },
+    cmd = { "MarkdownPreview", "MarkdownPreviewStop" },
+    ft = { "markdown", "markdown.mdx" },
+    init = function()
+      vim.g.markdown_preview_instance_mode = "takeover"
+      vim.g.markdown_preview_port = 0
+      vim.g.markdown_preview_open_browser = 1 -- Use 1 for true, 0 for false in global variables
+      vim.g.markdown_preview_debounce_ms = 300
     end,
   },
 
